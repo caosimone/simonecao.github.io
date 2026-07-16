@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simone Cao 曹曦木 — 包装设计 · 视觉体系</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap');
+
+  :root {
+    /* Base — quiet paper + ink, borrowed from Moli's restraint */
+    --paper: #FFFFFF;
+    --paper-warm: #FFFFFF;
+    --ink: #1F1E1B;
+    --ink-soft: #4A4842;
+    --ink-faint: #928E84;
+    /* Accents — Moli's celadon + a single gold thread */
+    --celadon: #9BBEC0;
+    --celadon-deep: #6E9698;
+    --olive: #3D4A2E;
+    --olive-soft: #6A7856;
+    --gold: #B08842;
+    --line: rgba(31,30,27,0.10);
+    --line-faint: rgba(31,30,27,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Serif SC', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--celadon); color: var(--ink); }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4vw;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-faint);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 500; letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .nav-logo span { color: var(--ink-faint); font-size: 0.95rem; margin-left: 0.4rem; }
+  .nav-links { display: flex; gap: 2.75rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-soft); text-decoration: none; transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-toggle {
+    display: none; background: none; border: none; font-size: 1.4rem;
+    color: var(--ink); cursor: pointer; padding: 0; line-height: 1;
+  }
+  .lang-toggle {
+    font-size: 0.68rem; letter-spacing: 0.12em;
+    color: var(--ink-soft); cursor: pointer; background: none;
+    border: 1px solid var(--line); padding: 0.35rem 0.8rem; border-radius: 2rem;
+    transition: all 0.25s;
+  }
+  .lang-toggle:hover { border-color: var(--celadon-deep); color: var(--celadon-deep); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5vw 6rem 6vw;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 0.9rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 28px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.6rem, 6.5vw, 6.5rem);
+    font-weight: 500; line-height: 0.98; letter-spacing: -0.01em;
+    color: var(--ink); margin-bottom: 0.75rem;
+  }
+  .hero-name-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    font-weight: 400; color: var(--ink-faint);
+    letter-spacing: 0.35em; margin-bottom: 2.5rem;
+  }
+  .hero-tagline {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-weight: 300; color: var(--ink-soft);
+    max-width: 30ch; line-height: 1.9; margin-bottom: 3rem;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3.5rem; }
+  .tag {
+    font-size: 0.7rem; letter-spacing: 0.08em;
+    color: var(--ink-soft); padding: 0.4rem 0;
+    position: relative;
+  }
+  .tag:not(:last-child)::after {
+    content: '·'; margin-left: 0.9rem; color: var(--ink-faint);
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.85rem;
+    font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    transition: gap 0.3s;
+  }
+  .hero-cta .cta-line { width: 34px; height: 1px; background: var(--gold); transition: width 0.3s; }
+  .hero-cta:hover { gap: 1.3rem; }
+  .hero-cta:hover .cta-line { width: 52px; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--paper-warm);
+  }
+  .hero-right img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: 58% 58%;
+  }
+  .hero-right::after {
+    content: '抹里 · 观轻云';
+    position: absolute; bottom: 2rem; right: 2.2rem;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.72rem; letter-spacing: 0.2em;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- SECTION FRAME ---------- */
+  .section-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.85rem;
+  }
+  .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+    font-weight: 500; line-height: 1.1; color: var(--ink);
+  }
+  .section-title-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem; font-weight: 300; color: var(--ink-faint);
+    letter-spacing: 0.1em; margin-top: 0.5rem;
+  }
+
+  /* ---------- WORK ---------- */
+  .work { padding: 9rem 6vw 5rem; }
+  .work-header { max-width: 1240px; margin: 0 auto 5rem; }
+
+  .case { max-width: 1240px; margin: 0 auto 9rem; }
+  .case-index {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; letter-spacing: 0.2em; color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .case-lead {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3.5rem; align-items: end; margin-bottom: 2.5rem;
+  }
+  .case-tag {
+    font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--celadon-deep); margin-bottom: 1rem;
+  }
+  .case-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+    font-weight: 500; line-height: 1.12; color: var(--ink);
+  }
+  .case-title-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem; font-weight: 400; color: var(--ink-faint);
+    letter-spacing: 0.08em; margin-top: 0.6rem;
+  }
+  .case-point {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.02rem; font-weight: 300; line-height: 1.95;
+    color: var(--ink-soft);
+  }
+  /* structured breakdown inside a case */
+  .case-points { list-style: none; margin: 1.25rem 0 1.1rem; padding: 0; }
+  .case-points li {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.9rem; font-weight: 300; line-height: 1.85;
+    color: var(--ink-soft);
+    padding-left: 1.1rem; margin-bottom: 0.85rem;
+    position: relative;
+  }
+  .case-points li::before {
+    content: ''; position: absolute; left: 0; top: 0.82em;
+    width: 5px; height: 1px; background: var(--gold);
+  }
+  .case-points strong {
+    font-weight: 500; color: var(--ink);
+  }
+  .case-close {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem; font-weight: 400; line-height: 1.9;
+    color: var(--ink);
+  }
+  .case-meta {
+    display: flex; gap: 3.5rem; margin-top: 1.75rem;
+    padding-top: 1.75rem; border-top: 1px solid var(--line);
+  }
+  .case-meta-item { }
+  .case-meta-label {
+    font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 0.45rem;
+  }
+  .case-meta-val {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.92rem; font-weight: 400; color: var(--ink); line-height: 1.6;
+  }
+
+  /* galleries — real aspect ratios, generous */
+  .gallery-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .gallery-3 img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    background: var(--paper-warm);
+  }
+  .gallery-feature {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    align-items: start; margin-top: 1rem;
+  }
+  .gallery-feature img {
+    width: 100%; aspect-ratio: 2/3; object-fit: cover;
+    background: var(--paper-warm);
+  }
+  /* Moli: two large statement shots, then three supporting scenes */
+  .gallery-duo {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .gallery-duo img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    background: var(--paper-warm);
+  }
+  .gallery-trio {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .gallery-trio img {
+    width: 100%; aspect-ratio: 1/1; object-fit: cover;
+    background: var(--paper-warm);
+  }
+  /* Promo/detail imagery carries its own type — never crop it */
+  .gallery-duo-full, .gallery-trio-full {
+    display: grid; gap: 1.25rem; align-items: start;
+  }
+  .gallery-duo-full { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+  .gallery-trio-full { grid-template-columns: repeat(3, 1fr); margin-top: 1.25rem; }
+  .gallery-duo-full img, .gallery-trio-full img {
+    width: 100%; height: auto; background: var(--paper-warm);
+  }
+  .gallery-strip {
+    width: 100%; margin-top: 1.25rem;
+    object-fit: contain; background: var(--paper-warm);
+    display: block;
+  }
+  .case-figcaption {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.76rem; color: var(--ink-faint); letter-spacing: 0.08em;
+    margin-top: 1rem; text-align: center;
+  }
+
+  /* ---------- CAPABILITIES ---------- */
+  .skills { padding: 7rem 6vw; max-width: 1240px; margin: 0 auto; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem; margin-top: 4rem;
+  }
+  .skill { }
+  .skill-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; color: var(--gold);
+    padding-bottom: 1rem; margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .skill-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.05rem; font-weight: 500; color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .skill-name-en {
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 1rem;
+  }
+  .skill-desc {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem; font-weight: 300; color: var(--ink-soft); line-height: 1.85;
+  }
+
+  /* ---------- MORE ---------- */
+  .more-cta { text-align: center; padding: 5rem 6vw 7rem; }
+  .more-cta .sub {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem; color: var(--ink-faint); margin-bottom: 1.75rem;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact {
+    background: var(--olive); color: var(--paper);
+    padding: 8rem 6vw; text-align: center;
+  }
+  .contact .section-eyebrow { color: var(--celadon); justify-content: center; }
+  .contact .section-eyebrow::before { background: var(--celadon); }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 500; line-height: 1.15; color: var(--paper); margin-bottom: 0.75rem;
+  }
+  .contact-title-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem; font-weight: 300; color: rgba(244,241,234,0.6);
+    letter-spacing: 0.1em; margin-bottom: 3rem;
+  }
+  .contact-email {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--paper); text-decoration: none;
+    letter-spacing: 0.02em; border-bottom: 1px solid rgba(155,190,192,0.5);
+    padding-bottom: 0.3rem; margin-bottom: 3.5rem; transition: border-color 0.25s;
+  }
+  .contact-email:hover { border-color: var(--celadon); }
+  .contact-links { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+  .contact-link {
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    color: rgba(244,241,234,0.55); text-decoration: none; transition: color 0.25s;
+  }
+  .contact-link:hover { color: var(--paper); }
+
+  footer {
+    background: #2E3822; color: rgba(244,241,234,0.35);
+    padding: 1.75rem 6vw; display: flex; justify-content: space-between;
+    font-size: 0.7rem; letter-spacing: 0.06em; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    nav { padding: 1.1rem 5vw; position: relative; }
+    .nav-toggle { display: block; }
+    .nav-links {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; gap: 0; background: var(--paper);
+      border-bottom: 1px solid var(--line); padding: 0.5rem 5vw 1.25rem;
+    }
+    .nav-links.open { display: flex; align-items: flex-start; }
+    .nav-links a { padding: 0.85rem 0; border-bottom: 1px solid var(--line-faint); width: 100%; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 6rem 7vw 3rem; order: 2; }
+    .hero-right { height: 68vw; order: 1; }
+    .case-lead { grid-template-columns: 1fr; gap: 1.75rem; }
+    .case-meta { gap: 2.5rem; }
+    .gallery-3, .gallery-feature { grid-template-columns: 1fr 1fr; }
+    .gallery-trio { grid-template-columns: 1fr 1fr; }
+    .gallery-trio-full { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    footer { flex-direction: column; }
+  }
+  @media (max-width: 540px) {
+    .gallery-3, .gallery-feature { grid-template-columns: 1fr; }
+    .gallery-duo, .gallery-trio { grid-template-columns: 1fr; }
+    .gallery-duo-full, .gallery-trio-full { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .case-meta { flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Simone Cao <span>曹曦木</span></div>
+  <div class="nav-links">
+    <a href="#work" data-en="Work" data-zh="案例">案例</a>
+    <a href="work.html" data-en="Commercial" data-zh="商业项目">商业项目</a>
+    <a href="personal.html" data-en="Personal" data-zh="个人作品">个人作品</a>
+    <a href="about.html" data-en="About" data-zh="关于">关于</a>
+    <a href="#contact" data-en="Contact" data-zh="联系">联系</a>
+  </div>
+  <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+  <button class="lang-toggle" onclick="toggleLang()">中 / EN</button>
+</nav>
+
+<!-- ---------- HERO ---------- -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow" data-en="Packaging Design · Visual Systems" data-zh="包装设计 · 视觉体系">包装设计 · 视觉体系</div>
+    <h1 class="hero-name">Simone<br>Cao</h1>
+    <div class="hero-name-cn">曹 曦 木</div>
+    <p class="hero-tagline" data-en="Building brand visual systems from zero to one — from material and structure through to the shelf." data-zh="为新消费品牌建立包装与视觉体系，从材质、结构到货架，完整落地。">为新消费品牌建立包装与视觉体系，从材质、结构到货架，完整落地。</p>
+    <div class="hero-tags">
+      <span class="tag" data-en="Packaging System" data-zh="包装体系">包装体系</span>
+      <span class="tag" data-en="0→1 Build" data-zh="从0到1">从0到1</span>
+      <span class="tag" data-en="FMCG" data-zh="新消费快消">新消费快消</span>
+      <span class="tag" data-en="Shanghai" data-zh="上海">上海</span>
+    </div>
+    <a href="#work" class="hero-cta">
+      <span data-en="View Work" data-zh="查看案例">查看案例</span>
+      <span class="cta-line"></span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <img loading="eager" decoding="async" src="images/moli/moli-gqy-hero.jpg" alt="抹里抹茶 观轻云 包装" />
+  </div>
+</section>
+
+<!-- ---------- WORK ---------- -->
+<section class="work" id="work">
+  <div class="work-header">
+    <div class="section-eyebrow" data-en="Selected Work" data-zh="精选案例">精选案例</div>
+    <h2 class="section-title">Selected Work</h2>
+    <div class="section-title-cn">四个从策略到货架的完整包装项目</div>
+  </div>
+
+  <!-- CASE 1 · Moli -->
+  <article class="case">
+    <div class="case-index">01</div>
+    <div class="case-lead">
+      <div>
+        <div class="case-tag" data-en="Brand Packaging · Minimalist System · 2026" data-zh="品牌包装 · 极简体系 · 2026">Brand Packaging · Minimalist System · 2026</div>
+        <h3 class="case-title" data-en="Moli Matcha" data-zh="抹里抹茶">Moli Matcha</h3>
+        <div class="case-title-cn">抹里抹茶 · 观轻云</div>
+      </div>
+      <div>
+        <p class="case-point" data-en="Matcha packaging in China defaults to Japanese tea-ceremony iconography. 观轻云 takes the other road — a Chinese landscape image, drawn as one soft gestural cloud, on a paper canister that stays quiet on the shelf." data-zh="国内抹茶包装大多沿用日本茶道符号。观轻云走另一条路——用中国山水的意象，一笔柔软的云，落在克制的纸罐上。">国内抹茶包装大多沿用日本茶道符号。观轻云走另一条路——用中国山水的意象，一笔柔软的云，落在克制的纸罐上。</p>
+        <div class="case-meta">
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Role" data-zh="角色">角色</div>
+            <div class="case-meta-val" data-en="Packaging Design · Visual Direction" data-zh="包装设计 · 视觉方向">包装设计 · 视觉方向</div>
+          </div>
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Result" data-zh="结果">结果</div>
+            <div class="case-meta-val" data-en="Launched 2026 · paper canister & tin" data-zh="2026 上市 · 纸罐与铁罐两种形态">2026 上市 · 纸罐与铁罐两种形态</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-duo">
+      <img loading="lazy" decoding="async" src="images/moli/moli-gqy-stone-warm.jpg" alt="观轻云 纸罐 静物" />
+      <img loading="lazy" decoding="async" src="images/moli/moli-gqy-arch.jpg" alt="观轻云 与茶筅" />
+    </div>
+    <div class="gallery-trio">
+      <img loading="lazy" decoding="async" src="images/moli/moli-gqy-greenery.jpg" alt="观轻云 纸罐 日常场景" />
+      <img loading="lazy" decoding="async" src="images/moli/moli-gqy-hands.jpg" alt="观轻云 铁罐 取粉" />
+      <img loading="lazy" decoding="async" src="images/moli/moli-gqy-latte.jpg" alt="观轻云 日常冲饮" />
+    </div>
+    <div class="case-figcaption" data-en="观轻云 — paper canister, tin, and everyday use" data-zh="观轻云 —— 纸罐、铁罐与日常场景">观轻云 —— 纸罐、铁罐与日常场景</div>
+  </article>
+
+  <!-- CASE 2 · Z!NG BREW -->
+  <article class="case">
+    <div class="case-index">02</div>
+    <div class="case-lead">
+      <div>
+        <div class="case-tag" data-en="Sub-Brand · 0→1 Visual System · 2026" data-zh="子品牌 · 从0到1视觉体系 · 2026">Sub-Brand · 0→1 Visual System · 2026</div>
+        <h3 class="case-title" data-en="Z!NG BREW" data-zh="Z!NG BREW">Z!NG BREW</h3>
+        <div class="case-title-cn">布蕾克咖啡 · 便携精品咖啡</div>
+      </div>
+      <div>
+        <p class="case-point" data-en="A portable coffee sub-brand incubated from zero. To hold both system and differentiation in the visuals, the line runs on a dual-axis logic:" data-zh="从零孵化的便携咖啡子品牌。为了在视觉上兼顾「系统性」与「差异化」，设计了双轨区隔逻辑：">从零孵化的便携咖啡子品牌。为了在视觉上兼顾「系统性」与「差异化」，设计了双轨区隔逻辑：</p>
+        <ul class="case-points">
+          <li data-en="<strong>Colour locks the origin — constant across formats.</strong> Cherry red for Brazil, blue for Colombia. Whether the format is freeze-dried powder or concentrate, the colour reads the same, lowering the cost of recognition." data-zh="<strong>色系锁定产地（跨形态不变）：</strong>巴西樱桃红、哥伦比亚蓝等。无论形态是冻干还是浓缩液，色彩视觉始终保持高度一致，降低用户认知成本。"><strong>色系锁定产地（跨形态不变）：</strong>巴西樱桃红、哥伦比亚蓝等。无论形态是冻干还是浓缩液，色彩视觉始终保持高度一致，降低用户认知成本。</li>
+          <li data-en="<strong>Hero imagery separates the category — showing the product directly.</strong> Freeze-dried foregrounds material stacking (bean, caramel, chocolate); concentrate simulates the moment of use (liquid into the glass); fruit coffee heightens flavour perception (cut fruit)." data-zh="<strong>主视觉区分品类（直观呈现产品）：</strong>冻干凸显材质堆叠（豆、焦糖、巧克力）；浓缩液模拟使用场景（液体入杯）；果咖强化风味感知（水果剖面）。"><strong>主视觉区分品类（直观呈现产品）：</strong>冻干凸显材质堆叠（豆、焦糖、巧克力）；浓缩液模拟使用场景（液体入杯）；果咖强化风味感知（水果剖面）。</li>
+          <li data-en="<strong>Tightly specified layout.</strong> The Cafebreak endorsement, the Z!NG mark, the geometric block pattern and the 100%/0 benefit module are all held to one standard." data-zh="<strong>版式高度规范：</strong>统一规范 Cafebreak 背书、Z!NG 标志、几何色块纹理及「100%/0」利益点。"><strong>版式高度规范：</strong>统一规范 Cafebreak 背书、Z!NG 标志、几何色块纹理及「100%/0」利益点。</li>
+        </ul>
+        <p class="case-close" data-en="The result: a series without repetition — family resemblance and distinct recognition at once." data-zh="最终实现「成系列、不重复，既有家族感、又有辨识度」的视觉呈现。">最终实现「成系列、不重复，既有家族感、又有辨识度」的视觉呈现。</p>
+        <div class="case-meta">
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Role" data-zh="角色">角色</div>
+            <div class="case-meta-val" data-en="Brand Visual Lead · 0→1" data-zh="品牌视觉负责人 · 从0到1">品牌视觉负责人 · 从0到1</div>
+          </div>
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Result" data-zh="结果">结果</div>
+            <div class="case-meta-val" data-en="Launched · powder, concentrate & fruit lines" data-zh="已上市 · 冻干、浓缩、果咖多条产品线">已上市 · 冻干、浓缩、果咖多条产品线</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-duo-full">
+      <img loading="lazy" decoding="async" src="images/zing/zing-colombia-outdoor.jpg" alt="Z!NG BREW 哥伦比亚 SOE 冻干咖啡 条装" />
+      <img loading="lazy" decoding="async" src="images/zing/zing-orange-box.jpg" alt="Z!NG BREW 橙C美式 果味浓缩咖啡液" />
+    </div>
+    <div class="gallery-trio-full">
+      <img loading="lazy" decoding="async" src="images/zing/zing-colombia-jar.jpg" alt="Z!NG BREW 哥伦比亚 罐装冻干" />
+      <img loading="lazy" decoding="async" src="images/zing/zing-freeze-dried.jpg" alt="Z!NG BREW 冻干咖啡颗粒" />
+      <img loading="lazy" decoding="async" src="images/zing/zing-orange-pour.jpg" alt="Z!NG BREW 橙C美式 冲饮场景" />
+    </div>
+    <div class="case-figcaption" data-en="Z!NG BREW — single-origin SOE and fruit americano lines" data-zh="Z!NG BREW —— 单一产地 SOE 与果咖两条产品线">Z!NG BREW —— 单一产地 SOE 与果咖两条产品线</div>
+  </article>
+
+  <!-- CASE 3 · Cafebreak -->
+  <article class="case">
+    <div class="case-index">03</div>
+    <div class="case-lead">
+      <div>
+        <div class="case-tag" data-en="Brand Visual System · 2025–2026" data-zh="品牌视觉体系 · 2025–2026">Brand Visual System · 2025–2026</div>
+        <h3 class="case-title" data-en="Cafebreak Coffee" data-zh="布蕾克咖啡">Cafebreak Coffee</h3>
+        <div class="case-title-cn">布蕾克咖啡 · IP驱动的系列化体系</div>
+      </div>
+      <div>
+        <p class="case-point" data-en="Three product lines — value, sweet, SOE — with different buyers, price points and formats, all under one fixed IP. A shared layout logic anchors recognition in typography; illustration tone and format then split each line to speak to its own shelf." data-zh="超值口粮、甜系列、SOE 三条线，消费者、价格带、包装形态各不相同，却共用同一个既定 IP。以信息层级建立统一版式，让识别落在排版上；再用插画调性和形态差异，让每条线对准自己的货架。">超值口粮、甜系列、SOE 三条线，消费者、价格带、包装形态各不相同，却共用同一个既定 IP。以信息层级建立统一版式，让识别落在排版上；再用插画调性和形态差异，让每条线对准自己的货架。</p>
+        <div class="case-meta">
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Role" data-zh="角色">角色</div>
+            <div class="case-meta-val" data-en="Brand Visual Lead" data-zh="品牌视觉负责人">品牌视觉负责人</div>
+          </div>
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Result" data-zh="结果">结果</div>
+            <div class="case-meta-val" data-en="3 lines, 12 SKUs launched" data-zh="三条线 12 款完整上市">三条线 12 款完整上市</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-3">
+      <img loading="lazy" decoding="async" src="images/img-6.jpg" alt="甜系列" />
+      <img loading="lazy" decoding="async" src="images/img-7.jpg" alt="瑰夏系列" />
+      <img loading="lazy" decoding="async" src="images/img-8.jpg" alt="口粮系列" />
+    </div>
+  </article>
+
+  <!-- CASE 4 · Drip Bag -->
+  <article class="case">
+    <div class="case-index">04</div>
+    <div class="case-lead">
+      <div>
+        <div class="case-tag" data-en="New Product Line · Packaging · 2026" data-zh="新品线 · 包装设计 · 2026">New Product Line · Packaging · 2026</div>
+        <h3 class="case-title" data-en="Cafebreak Drip Bag" data-zh="布蕾克挂耳咖啡">Cafebreak Drip Bag</h3>
+        <div class="case-title-cn">布蕾克挂耳 · 专为奶咖设计</div>
+      </div>
+      <div>
+        <p class="case-point" data-en="A drip bag line built for milk coffee." data-zh="一条专为奶咖设计的挂耳产品线。">一条专为奶咖设计的挂耳产品线。</p>
+        <ul class="case-points">
+          <li data-en="<strong>Differentiated positioning.</strong> Sidestepping the crowded sameness of the black-coffee origin story, the line enters from the opposite direction — the milk coffee market. The front of pack declares the benefit outright: built for milk coffee, still strong with milk." data-zh="<strong>差异化定位：</strong>避开「黑咖产地故事」的高度同质化红海，逆向切入奶咖市场。包装正面直白宣誓利益点——「专为奶咖设计，加奶也浓」。"><strong>差异化定位：</strong>避开「黑咖产地故事」的高度同质化红海，逆向切入奶咖市场。包装正面直白宣誓利益点——「专为奶咖设计，加奶也浓」。</li>
+          <li data-en="<strong>Design serves the positioning.</strong> Visually the strategy is one shared skeleton, extended per flavour. Every flavour holds the same frame of coffee cherries, foliage and a macaw (the brand asset); the core illustration inside is then tailored precisely to the flavour — cocoa pods for dark chocolate, hazelnuts for hazelnut." data-zh="<strong>设计服务定位：</strong>视觉上采用「统一骨架，个性延展」的策略。所有口味共用一套由「咖啡果、枝叶与金刚鹦鹉」构成的视觉画框（品牌资产）；内部核心插画则根据风味精准定制，如黑巧用可可果、榛子用榛果。"><strong>设计服务定位：</strong>视觉上采用「统一骨架，个性延展」的策略。所有口味共用一套由「咖啡果、枝叶与金刚鹦鹉」构成的视觉画框（品牌资产）；内部核心插画则根据风味精准定制，如黑巧用可可果、榛子用榛果。</li>
+        </ul>
+        <div class="case-meta">
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Role" data-zh="角色">角色</div>
+            <div class="case-meta-val" data-en="Packaging Design" data-zh="包装设计">包装设计</div>
+          </div>
+          <div class="case-meta-item">
+            <div class="case-meta-label" data-en="Result" data-zh="结果">结果</div>
+            <div class="case-meta-val" data-en="Launched · 黑巧浓浓 & 榛子浓浓" data-zh="已上市 · 黑巧浓浓 / 榛子浓浓">已上市 · 黑巧浓浓 / 榛子浓浓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-duo-full">
+      <img loading="lazy" decoding="async" src="images/dripbag-dark-chocolate.jpg" alt="布蕾克 黑巧浓浓 挂耳咖啡" />
+      <img loading="lazy" decoding="async" src="images/dripbag-hazelnut.jpg" alt="布蕾克 榛子浓浓 挂耳咖啡" />
+    </div>
+    <div class="case-figcaption" data-en="黑巧浓浓 · 榛子浓浓 — built for milk coffee" data-zh="黑巧浓浓 · 榛子浓浓 —— 专为奶咖设计">黑巧浓浓 · 榛子浓浓 —— 专为奶咖设计</div>
+  </article>
+</section>
+
+<!-- ---------- CAPABILITIES ---------- -->
+<section class="skills">
+  <div class="section-eyebrow" data-en="Capabilities" data-zh="核心能力">核心能力</div>
+  <h2 class="section-title">What I bring</h2>
+  <div class="skills-grid">
+    <div class="skill">
+      <div class="skill-num">01</div>
+      <div class="skill-name" data-en="Packaging & Structure" data-zh="包装与结构">包装与结构</div>
+      <div class="skill-name-en">Packaging &amp; Structure</div>
+      <div class="skill-desc" data-en="Material, format and structure choices made for the shelf and for mass production — not one-off renders." data-zh="从材质、形态到结构，为货架识别和量产而做，而非一次性效果图。">从材质、形态到结构，为货架识别和量产而做，而非一次性效果图。</div>
+    </div>
+    <div class="skill">
+      <div class="skill-num">02</div>
+      <div class="skill-name" data-en="Visual Systems" data-zh="视觉体系">视觉体系</div>
+      <div class="skill-name-en">Visual Systems</div>
+      <div class="skill-desc" data-en="Modular SKU architecture and series logic — one language that scales across lines and price tiers." data-zh="模块化 SKU 架构与系列逻辑，一套语言可跨产品线、跨价格带延展。">模块化 SKU 架构与系列逻辑，一套语言可跨产品线、跨价格带延展。</div>
+    </div>
+    <div class="skill">
+      <div class="skill-num">03</div>
+      <div class="skill-name" data-en="Follow-through" data-zh="落地推进">落地推进</div>
+      <div class="skill-name-en">Follow-through</div>
+      <div class="skill-desc" data-en="Coordinating illustrators, structure and suppliers through sampling to production. It ships." data-zh="协调插画、结构与供应商，从打样到量产全程跟进，真正把东西做出来。">协调插画、结构与供应商，从打样到量产全程跟进，真正把东西做出来。</div>
+    </div>
+    <div class="skill">
+      <div class="skill-num">04</div>
+      <div class="skill-name" data-en="Brand Content" data-zh="品牌内容">品牌内容</div>
+      <div class="skill-name-en">Brand Content</div>
+      <div class="skill-desc" data-en="Running 说不清研究室 on Xiaohongshu — turning abstract feeling into content people save. Organic growth." data-zh="独立运营小红书「说不清研究室」，把抽象感受转成让人想存下来的内容，自然增长。">独立运营小红书「说不清研究室」，把抽象感受转成让人想存下来的内容，自然增长。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- MORE ---------- -->
+<section class="more-cta" id="more">
+  <div class="sub" data-en="More commercial packaging & personal projects." data-zh="更多商业包装与个人作品。">更多商业包装与个人作品。</div>
+  <a href="work.html" class="hero-cta" style="justify-content:center;">
+    <span data-en="View More Work" data-zh="查看更多作品">查看更多作品</span>
+    <span class="cta-line"></span>
+  </a>
+</section>
+
+<!-- ---------- CONTACT ---------- -->
+<section class="contact" id="contact">
+  <div class="section-eyebrow" data-en="Let's Talk" data-zh="联系我">联系我</div>
+  <h2 class="contact-title" data-en="Open to packaging<br>& brand roles." data-zh="欢迎包装设计与<br>品牌方向的机会。">欢迎包装设计与<br>品牌方向的机会。</h2>
+  <div class="contact-title-cn">Open to packaging &amp; brand roles</div>
+  <a href="mailto:mmuxxxi@gmail.com" class="contact-email">mmuxxxi@gmail.com</a>
+  <div class="contact-links">
+    <a href="tel:15800840829" class="contact-link">15800840829</a>
+    <a href="#" class="contact-link" data-en="Xiaohongshu · 说不清研究室" data-zh="小红书 · 说不清研究室">小红书 · 说不清研究室</a>
+    <a href="#" class="contact-link" data-en="Based in Shanghai" data-zh="上海">上海</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Simone Cao 曹曦木</span>
+  <span data-en="Packaging · Visual Systems · Shanghai" data-zh="包装设计 · 视觉体系 · 上海">包装设计 · 视觉体系 · 上海</span>
+</footer>
+
+<script>
+let lang = 'zh';
+function applyLang() {
+  document.querySelectorAll('[data-en][data-zh]').forEach(function(el) {
+    var val = el.getAttribute('data-' + lang);
+    if (val !== null) { el.innerHTML = val; }
+  });
+}
+function toggleLang() { lang = lang === 'en' ? 'zh' : 'en'; applyLang(); }
+function toggleMenu() { document.querySelector('.nav-links').classList.toggle('open'); }
+applyLang();
+</script>
+
+</body>
+</html>

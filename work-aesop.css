@@ -1,0 +1,104 @@
+/* Aesop-style overrides for the work page.
+   Loaded AFTER style.css. Restraint over invention:
+   symmetry, generous air, serif labels, nothing decorative. */
+
+/* White ground */
+body { background: #FFFFFF; }
+
+/* Keep the fixed nav and image placeholders on the same white,
+   otherwise they read as grey patches against the page */
+nav { background: rgba(255, 255, 255, 0.88); }
+.brand-block img { background: #FFFFFF; }
+
+/* A centred column — wide enough that the work reads, with air around it */
+.brands {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5vw 14rem;
+}
+
+/* Each project gets room to be looked at on its own */
+.brand-block { margin-bottom: 12rem; }
+.brand-block:last-of-type { margin-bottom: 7rem; }
+
+/* Label: centred, serif, given its due — not hidden in a corner */
+.brand-head {
+  display: block;
+  text-align: center;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 2.75rem;
+}
+.brand-name {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.brand-desc {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+/* Even, unhurried gaps. Strict symmetry — no offsets, no alternation. */
+.grid-3, .grid-2, .grid-2x2 { gap: 2rem; }
+
+/* These source images are wide (≈2.17); three across renders them unreadably
+   small. Two across gives each one real presence. */
+.grid-3 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 img:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: 68%;
+  margin: 0 auto;
+}
+
+/* Single-image projects run large — they are the whole project */
+.grid-1 {
+  max-width: none;
+  margin: 0;
+}
+.grid-narrow img { width: 82%; }
+
+/* Page header, centred to match */
+.page-head {
+  text-align: center;
+  max-width: 1200px;
+  padding: 12rem 5vw 6rem;
+}
+.page-head .section-eyebrow {
+  justify-content: center;
+}
+.page-head .page-head-note {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-width: 40ch;
+}
+
+@media (max-width: 900px) {
+  .brands { max-width: none; padding: 0 6vw 8rem; }
+  .brand-block { margin-bottom: 7rem; }
+  .grid-3, .grid-2, .grid-2x2 { gap: 1.25rem; }
+  .brand-name { font-size: 1.2rem; }
+  .grid-narrow img { width: 100%; }
+  .page-head { padding: 7rem 6vw 3.5rem; }
+}
+
+/* On phones nothing sits side by side — every image gets the full width */
+@media (max-width: 640px) {
+  .grid-3, .grid-2, .grid-2x2 { grid-template-columns: 1fr; }
+  .grid-3 img:last-child:nth-child(odd) {
+    grid-column: auto;
+    width: 100%;
+  }
+}

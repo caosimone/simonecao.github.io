@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap');
+
+:root {
+  --paper: #FFFFFF;
+  --paper-warm: #FFFFFF;
+  --ink: #1F1E1B;
+  --ink-soft: #4A4842;
+  --ink-faint: #928E84;
+  --celadon: #9BBEC0;
+  --celadon-deep: #6E9698;
+  --olive: #3D4A2E;
+  --olive-soft: #6A7856;
+  --gold: #B08842;
+  --line: rgba(31,30,27,0.10);
+  --line-faint: rgba(31,30,27,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', 'Noto Serif SC', sans-serif;
+  font-weight: 300;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--celadon); color: var(--ink); }
+img { display: block; }
+
+/* ---------- NAV ---------- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem 4vw;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-faint);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--ink); text-decoration: none;
+}
+.nav-logo span { color: var(--ink-faint); font-size: 0.95rem; margin-left: 0.4rem; }
+.nav-links { display: flex; gap: 2.75rem; align-items: center; }
+.nav-links a {
+  font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft); text-decoration: none; transition: color 0.25s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a.active { color: var(--gold); }
+.nav-toggle {
+  display: none; background: none; border: none; font-size: 1.4rem;
+  color: var(--ink); cursor: pointer; padding: 0; line-height: 1;
+}
+.lang-toggle {
+  font-size: 0.68rem; letter-spacing: 0.12em;
+  color: var(--ink-soft); cursor: pointer; background: none;
+  border: 1px solid var(--line); padding: 0.35rem 0.8rem; border-radius: 2rem;
+  transition: all 0.25s;
+}
+.lang-toggle:hover { border-color: var(--celadon-deep); color: var(--celadon-deep); }
+
+/* ---------- SHARED TYPE ---------- */
+.section-eyebrow {
+  font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.85rem;
+}
+.section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+  font-weight: 500; line-height: 1.1; color: var(--ink);
+}
+.section-title-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.95rem; font-weight: 300; color: var(--ink-faint);
+  letter-spacing: 0.1em; margin-top: 0.5rem;
+}
+.cta {
+  display: inline-flex; align-items: center; gap: 0.85rem;
+  font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; transition: gap 0.3s;
+}
+.cta .cta-line { width: 34px; height: 1px; background: var(--gold); transition: width 0.3s; }
+.cta:hover { gap: 1.3rem; }
+.cta:hover .cta-line { width: 52px; }
+
+/* ---------- PAGE HEADER ---------- */
+.page-head {
+  padding: 11rem 6vw 5.5rem;
+  max-width: 1240px; margin: 0 auto;
+}
+.page-head-note {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.92rem; font-weight: 300; color: var(--ink-soft);
+  max-width: 44ch; line-height: 1.9; margin-top: 1.5rem;
+}
+
+/* ---------- BRAND BLOCKS (work / personal) ---------- */
+.brands { padding: 2rem 6vw 7rem; max-width: 1240px; margin: 0 auto; }
+.brand-block { margin-bottom: 8rem; }
+.brand-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 2rem; padding-bottom: 1.35rem; margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.15rem; font-weight: 500; color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.brand-desc {
+  font-size: 0.76rem; letter-spacing: 0.06em;
+  color: var(--ink-faint); text-align: right;
+}
+
+.grids-note {}
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: start; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; align-items: start; }
+.grid-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; align-items: start; }
+.grid-1 { display: block; }
+.grid-narrow { text-align: center; }
+
+/* Show work at its true proportions — never crop it to a box */
+.grid-3 img, .grid-2 img, .grid-2x2 img {
+  width: 100%; height: auto;
+  background: var(--paper-warm);
+}
+.grid-1 img { width: 100%; height: auto; background: var(--paper-warm); }
+.grid-narrow img {
+  width: 68%; height: auto; margin: 0 auto; background: var(--paper-warm);
+}
+
+/* ---------- ABOUT ---------- */
+.about-wrap {
+  padding: 2rem 6vw 6rem; max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 5rem;
+  align-items: start;
+}
+.about-photo img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  background: var(--paper-warm);
+}
+.about-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line);
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem; font-weight: 500; color: var(--ink); line-height: 1;
+}
+.stat-label {
+  font-size: 0.7rem; letter-spacing: 0.1em;
+  color: var(--ink-faint); margin-top: 0.5rem;
+}
+.about-lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-weight: 500; line-height: 1.25; color: var(--ink);
+  margin-bottom: 2.5rem;
+}
+.about-body p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.95rem; font-weight: 300; color: var(--ink-soft);
+  line-height: 2; margin-bottom: 1.5rem;
+}
+
+/* ---------- CONTACT ---------- */
+.contact {
+  background: var(--olive); color: var(--paper);
+  padding: 8rem 6vw; text-align: center;
+}
+.contact .section-eyebrow { color: var(--celadon); justify-content: center; }
+.contact .section-eyebrow::before { background: var(--celadon); }
+.contact-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 500; line-height: 1.15; color: var(--paper); margin-bottom: 0.75rem;
+}
+.contact-title-cn {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1rem; font-weight: 300; color: rgba(244,241,234,0.6);
+  letter-spacing: 0.1em; margin-bottom: 3rem;
+}
+.contact-email {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; color: var(--paper); text-decoration: none;
+  letter-spacing: 0.02em; border-bottom: 1px solid rgba(155,190,192,0.5);
+  padding-bottom: 0.3rem; margin-bottom: 3.5rem; transition: border-color 0.25s;
+}
+.contact-email:hover { border-color: var(--celadon); }
+.contact-links { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+.contact-link {
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  color: rgba(244,241,234,0.55); text-decoration: none; transition: color 0.25s;
+}
+.contact-link:hover { color: var(--paper); }
+
+footer {
+  background: #2E3822; color: rgba(244,241,234,0.35);
+  padding: 1.75rem 6vw; display: flex; justify-content: space-between;
+  font-size: 0.7rem; letter-spacing: 0.06em; flex-wrap: wrap; gap: 0.5rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  nav { padding: 1.1rem 5vw; position: relative; }
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; background: var(--paper);
+    border-bottom: 1px solid var(--line); padding: 0.5rem 5vw 1.25rem;
+  }
+  .nav-links.open { display: flex; align-items: flex-start; }
+  .nav-links a { padding: 0.85rem 0; border-bottom: 1px solid var(--line-faint); width: 100%; }
+  .page-head { padding: 7rem 6vw 3rem; }
+  .about-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .brand-head { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .brand-desc { text-align: left; }
+  .grid-narrow img { width: 100%; }
+  footer { flex-direction: column; }
+}
+@media (max-width: 540px) {
+  .grid-3, .grid-2, .grid-2x2 { grid-template-columns: 1fr; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+}
